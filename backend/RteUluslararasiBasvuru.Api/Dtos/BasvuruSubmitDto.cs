@@ -26,14 +26,12 @@ namespace RteUluslararasiBasvuru.Api.Dtos
         public bool? hasAcenta { get; set; }
         public string? acentaAdi { get; set; }
 
-        // --- YENİ: KVKK Onayı ---
-        // Kullanıcı KVKK Aydınlatma Metni'ni okuyup onaylamadan başvuru KABUL EDİLMEZ.
+        
         public bool kvkkOnay { get; set; }
 
-        // --- YENİ: Askerlik Bilgileri (erkek T.C. vatandaşı adaylar için) ---
-        // askerlikDurumu metin olarak gelir: "Yapıldı" | "Muaf" | "Tecilli" | "Yapılmadı"
+       
         public string? askerlikDurumu { get; set; }
-        public DateTime? tecilTarihi { get; set; } // sadece "Tecilli" seçilirse anlamlı
+        public DateTime? tecilTarihi { get; set; } 
         public string? askerlikDairesi { get; set; }
 
         // --- Lise Bilgileri ---

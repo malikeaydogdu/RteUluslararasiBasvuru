@@ -17,10 +17,7 @@ namespace RteUluslararasiBasvuru.Api.Data
             }
         }
 
-        // YENİ: e-posta artık veritabanı seviyesinde BENZERSİZ (UNIQUE).
-        // Uygulama kodundaki kontrol (AuthController) tek başına yeterli değildi;
-        // bu, aynı anda gelen iki isteğin bile ikinci kaydı geçirmesini
-        // veritabanının kendisi engelleyerek kalıcı olarak çözer.
+   
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Genel_AdayOgrenci>()

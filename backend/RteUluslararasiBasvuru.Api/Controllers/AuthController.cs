@@ -25,9 +25,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
             _tokenService = tokenService;
         }
 
-        // ================================================================
-        // Kayıt Ol (Register)
-        // ================================================================
+       
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] Genel_AdayOgrenci yeniAday)
         {
@@ -51,14 +49,13 @@ namespace RteUluslararasiBasvuru.Api.Controllers
 
                 yeniAday.ePosta = epostaTemiz;
 
-                // DÜZELTME: Şifre artık düz metin değil, BCrypt ile hash'lenerek saklanıyor.
+               
                 yeniAday.sifre = BCrypt.Net.BCrypt.HashPassword(yeniAday.sifre);
 
                 _context.Genel_AdayOgrenci.Add(yeniAday);
                 await _context.SaveChangesAsync();
 
-                // DÜZELTME: Client'a artık şifre (hash'lenmiş bile olsa) DÖNMÜYOR.
-                // Sadece gerekli, güvenli alanlar dönüyor.
+               
                 return Ok(new
                 {
                     message = "Kayıt başarıyla oluşturuldu!",
@@ -77,9 +74,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
             }
         }
 
-        // ================================================================
-        // Giriş Yap (Login) — artık JWT token da dönüyor
-        // ================================================================
+   
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
@@ -98,10 +93,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
 
                 bool sifreDogruMu;
 
-                // BCrypt hash'leri her zaman "$2" ile başlar. Eğer veritabanında hâlâ
-                // eski (düz metin) bir şifre varsa, bir kereliğine düz metin karşılaştırması
-                // yapılır; doğruysa arka planda otomatik olarak hash'e çevrilip kaydedilir.
-                // Böylece mevcut test kullanıcılarının şifresini elle sıfırlaman gerekmez.
+               
                 if (ogrenci.sifre != null && ogrenci.sifre.StartsWith("$2"))
                 {
                     sifreDogruMu = BCrypt.Net.BCrypt.Verify(loginDto.Sifre, ogrenci.sifre);
@@ -119,8 +111,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
                 if (!sifreDogruMu)
                     return Unauthorized(new { message = "E-posta veya şifre hatalı!" });
 
-                // DÜZELTME: Artık giriş başarılı olunca imzalı bir JWT token üretiliyor.
-                // Frontend bundan sonraki her istekte bu token'ı göndermeli.
+               
                 var token = _tokenService.TokenUret(ogrenci);
 
                 return Ok(new
@@ -142,10 +133,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
             }
         }
 
-        // ================================================================
-        // Oturum Doğrulama (sayfa yenilendiğinde token hâlâ geçerli mi diye
-        // kontrol etmek için frontend bunu çağırır)
-        // ================================================================
+        
         [Authorize]
         [HttpGet("me")]
         public async Task<IActionResult> Me()

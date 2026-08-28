@@ -6,16 +6,7 @@ using RteUluslararasiBasvuru.Api.Models;
 
 namespace RteUluslararasiBasvuru.Api.Services
 {
-    /// <summary>
-    /// Ülke, program, belge türü ve cinsiyet gibi referans (lookup) verilerini yönetir.
-    ///
-    /// SALLAMA VERİ YOK: Hiçbir ID koddan uydurulmaz. Kullanıcının girdiği isim
-    /// veritabanında zaten varsa mevcut ID döner; yoksa GERÇEK girilen isimle
-    /// yeni bir satır oluşturulur ve o satırın gerçek ID'si döner (get-or-create).
-    ///
-    /// Bu servis DI (Dependency Injection) ile Controller'a enjekte edilir,
-    /// Program.cs içinde AddScoped olarak kaydedilmelidir.
-    /// </summary>
+    
     public class LookupService
     {
         private readonly AppDbContext _context;
@@ -73,10 +64,7 @@ namespace RteUluslararasiBasvuru.Api.Services
             return yeni.ID;
         }
 
-        /// <summary>
-        /// Fakülte + Bölüm kombinasyonuna göre program ID'si bulur/oluşturur.
-        /// Bölüm boşsa null döner (çağıran taraf bunu "tercih seçilmedi" olarak yorumlamalı).
-        /// </summary>
+        
         public async Task<int?> ProgramIdGetirVeyaOlusturAsync(string? fakulteAdi, string? bolumAdi)
         {
             if (string.IsNullOrWhiteSpace(bolumAdi)) return null;

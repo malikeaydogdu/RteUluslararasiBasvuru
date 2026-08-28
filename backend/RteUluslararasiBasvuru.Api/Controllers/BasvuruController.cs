@@ -33,11 +33,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
         private static readonly string[] IzinliFotografUzantilari = { ".jpg", ".jpeg", ".png", ".webp" };
         private static readonly string[] IzinliBelgeUzantilari = { ".pdf", ".jpg", ".jpeg", ".png" };
 
-        // ASKERLİK DURUMU KODLAMASI (uygulama içi sabit kural, dokümante edilmiştir):
-        // 1 = Yapıldı, 2 = Muaf, 3 = Tecilli, 4 = Yapılmadı
-        // NOT: Eğer sizin sisteminizde bu alan için zaten farklı bir kod tablosu/ID
-        // eşlemesi varsa (ör. başka bir modülde kullanılan), bu sözlüğü onunla eşleşecek
-        // şekilde güncelleyin.
+      
         private static readonly Dictionary<string, int> AskerlikDurumKodlari = new(StringComparer.OrdinalIgnoreCase)
         {
             { "Yapıldı", 1 },
@@ -59,9 +55,7 @@ namespace RteUluslararasiBasvuru.Api.Controllers
             return int.TryParse(idStr, out var id) ? id : (int?)null;
         }
 
-        // ================================================================
-        // YENİ BAŞVURU OLUŞTURMA
-        // ================================================================
+       
         [HttpPost("olustur")]
         [RequestSizeLimit(50_000_000)]
         public async Task<IActionResult> BasvuruOlustur([FromForm] BasvuruSubmitDto dto)

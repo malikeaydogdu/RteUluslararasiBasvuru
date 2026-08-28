@@ -7,7 +7,7 @@ using RteUluslararasiBasvuru.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. CORS Politikasını Güncelliyoruz (Frontend portları 5173 ve 5175'e tam yetki veriyoruz)
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -25,10 +25,10 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // LookupService (ülke/program/belge türü/cinsiyet get-or-create servisi)
 builder.Services.AddScoped<LookupService>();
 
-// YENİ: JWT token üretme servisi
+// JWT token üretme servisi
 builder.Services.AddScoped<TokenService>();
 
-// YENİ: JWT Bearer Authentication kurulumu.
+//  JWT Bearer Authentication kurulumu.
 // Bu, gelen isteklerdeki "Authorization: Bearer <token>" başlığını okuyup
 // token'ın imzasını appsettings.json'daki Jwt:Key ile doğrulayan mekanizmadır.
 var jwtKey = builder.Configuration["Jwt:Key"]
@@ -70,16 +70,16 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-// 2. CORS'u Middleware Sıralamasına Ekliyoruz (En üst sıralarda yer almalı)
+// 2. CORS'u Middleware Sıralamasına Ekliyoruz 
 app.UseCors("AllowFrontend");
 
 app.UseHttpsRedirection();
 
 // 3. Statik Dosya Sunumu (wwwroot/uploads altındaki fotoğraf/belge dosyalarına
-//    tarayıcıdan erişim için ZORUNLU). UseAuthorization'dan önce olmalı.
+//    tarayıcıdan erişim için ZORUNLU).
 app.UseStaticFiles();
 
-// YENİ: Sıralama ÖNEMLİ — önce kimliği doğrula (Authentication), sonra yetkiyi kontrol et (Authorization).
+// önce kimliği doğrula (Authentication), sonra yetkiyi kontrol et (Authorization).
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -8,12 +8,7 @@ using RteUluslararasiBasvuru.Api.Models;
 
 namespace RteUluslararasiBasvuru.Api.Services
 {
-    /// <summary>
-    /// Giriş yapan öğrenci için JWT (JSON Web Token) üretir.
-    /// Bu token, öğrencinin GERÇEK kimliğini (ID, e-posta) taşır ve imzalıdır;
-    /// istemci tarafından değiştirilemez/uydurulamaz. BasvuruController artık
-    /// "kim olduğunu" bu token'dan okur, formdan/query'den gelen ID'ye güvenmez.
-    /// </summary>
+    
     public class TokenService
     {
         private readonly IConfiguration _config;
