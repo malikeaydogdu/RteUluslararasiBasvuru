@@ -1,0 +1,31 @@
+# ================================
+# FRONTEND (Vue / Vite)
+# ================================
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+frontend/.vscode/*
+!frontend/.vscode/extensions.json
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ================================
+# BACKEND (.NET)
+# ================================
+bin/
+obj/
+.vs/
+*.user
+
+# Gerçek kullanıcı verileri — ADAYLARIN YÜKLEDİĞİ GERÇEK BELGE/FOTOĞRAFLAR
+# Bunlar asla git'e / public repoya girmemeli (KVKK ihlali riski).
+backend/RteUluslararasiBasvuru.Api/wwwroot/uploads/
+
+# ================================
+# Genel
+# ================================
+.DS_Store
+*.suo

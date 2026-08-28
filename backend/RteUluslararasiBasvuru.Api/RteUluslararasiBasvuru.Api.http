@@ -1,0 +1,6 @@
+@RteUluslararasiBasvuru.Api_HostAddress = http://localhost:5283
+
+GET {{RteUluslararasiBasvuru.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
