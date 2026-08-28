@@ -1,4 +1,4 @@
-using System.Text;
+ï»¿using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -7,7 +7,7 @@ using RteUluslararasiBasvuru.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. CORS Politikasýný Güncelliyoruz (Frontend portlarý 5173 ve 5175'e tam yetki veriyoruz)
+// 1. CORS PolitikasÄ±nÄ± GÃ¼ncelliyoruz (Frontend portlarÄ± 5173 ve 5175'e tam yetki veriyoruz)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
@@ -18,21 +18,21 @@ builder.Services.AddCors(options =>
     });
 });
 
-// SQL Server Veritabaný Baðlantýsýný Kaydediyoruz
+// SQL Server VeritabanÄ± BaÄŸlantÄ±sÄ±nÄ± Kaydediyoruz
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// LookupService (ülke/program/belge türü/cinsiyet get-or-create servisi)
+// LookupService (Ã¼lke/program/belge tÃ¼rÃ¼/cinsiyet get-or-create servisi)
 builder.Services.AddScoped<LookupService>();
 
-// YENÝ: JWT token üretme servisi
+// YENÄ°: JWT token Ã¼retme servisi
 builder.Services.AddScoped<TokenService>();
 
-// YENÝ: JWT Bearer Authentication kurulumu.
-// Bu, gelen isteklerdeki "Authorization: Bearer <token>" baþlýðýný okuyup
-// token'ýn imzasýný appsettings.json'daki Jwt:Key ile doðrulayan mekanizmadýr.
+// YENÄ°: JWT Bearer Authentication kurulumu.
+// Bu, gelen isteklerdeki "Authorization: Bearer <token>" baÅŸlÄ±ÄŸÄ±nÄ± okuyup
+// token'Ä±n imzasÄ±nÄ± appsettings.json'daki Jwt:Key ile doÄŸrulayan mekanizmadÄ±r.
 var jwtKey = builder.Configuration["Jwt:Key"]
-    ?? throw new InvalidOperationException("appsettings.json içinde Jwt:Key tanýmlý deðil.");
+    ?? throw new InvalidOperationException("appsettings.json iÃ§inde Jwt:Key tanÄ±mlÄ± deÄŸil.");
 var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "RteUluslararasiBasvuru.Api";
 var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "RteUluslararasiBasvuru.Client";
 
@@ -51,7 +51,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
 
             ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromMinutes(2) // sunucu saatleri arasýnda küçük tolerans
+            ClockSkew = TimeSpan.FromMinutes(2) // sunucu saatleri arasÄ±nda kÃ¼Ã§Ã¼k tolerans
         };
     });
 
@@ -63,23 +63,23 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Geliþtirme ortamýnda Swagger'ý aktif edelim
+// GeliÅŸtirme ortamÄ±nda Swagger'Ä± aktif edelim
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// 2. CORS'u Middleware Sýralamasýna Ekliyoruz (En üst sýralarda yer almalý)
+// 2. CORS'u Middleware SÄ±ralamasÄ±na Ekliyoruz (En Ã¼st sÄ±ralarda yer almalÄ±)
 app.UseCors("AllowFrontend");
 
 app.UseHttpsRedirection();
 
-// 3. Statik Dosya Sunumu (wwwroot/uploads altýndaki fotoðraf/belge dosyalarýna
-//    tarayýcýdan eriþim için ZORUNLU). UseAuthorization'dan önce olmalý.
+// 3. Statik Dosya Sunumu (wwwroot/uploads altÄ±ndaki fotoÄŸraf/belge dosyalarÄ±na
+//    tarayÄ±cÄ±dan eriÅŸim iÃ§in ZORUNLU). UseAuthorization'dan Ã¶nce olmalÄ±.
 app.UseStaticFiles();
 
-// YENÝ: Sýralama ÖNEMLÝ — önce kimliði doðrula (Authentication), sonra yetkiyi kontrol et (Authorization).
+// YENÄ°: SÄ±ralama Ã–NEMLÄ° â€” Ã¶nce kimliÄŸi doÄŸrula (Authentication), sonra yetkiyi kontrol et (Authorization).
 app.UseAuthentication();
 app.UseAuthorization();
 
